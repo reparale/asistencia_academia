@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Nueva Materia</h2>
+<form method="POST">
+  <div class="mb-3">
+    <label for="nombre" class="form-label">Nombre</label>
+    <input type="text" class="form-control" name="nombre" required>
+  </div>
+  <div class="mb-3">
+    <label for="docente" class="form-label">Docente</label>
+    <input type="text" class="form-control" name="docente">
+  </div>
+  <div class="mb-3">
+    <label for="grupo" class="form-label">Grupo</label>
+    <input type="text" class="form-control" name="grupo">
+  </div>
+  <button type="submit" class="btn btn-success">Guardar</button>
+</form>
+{% endblock %}

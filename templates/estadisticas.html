@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Estadísticas de Asistencia</h2>
+
+<table class="table table-bordered">
+  <thead class="table-dark">
+    <tr>
+      <th>Estudiante</th>
+      <th>Total Clases</th>
+      <th>Asistencias</th>
+      <th>% Asistencia</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for d in datos %}
+    <tr>
+      <td>{{ d.nombre }}</td>
+      <td>{{ d.total_clases }}</td>
+      <td>{{ d.asistencias }}</td>
+      <td>{{ d.porcentaje }}%</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

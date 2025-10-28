@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Registro de Asistencia</h2>
+<a href="{{ url_for('registrar_asistencia') }}" class="btn btn-primary mb-3">Registrar Asistencia</a>
+<a href="{{ url_for('exportar_csv') }}" class="btn btn-outline-secondary mb-3">Exportar CSV</a>
+
+
+<table class="table table-striped">
+  <thead class="table-dark">
+    <tr>
+      <th>ID</th>
+      <th>Estudiante</th>
+      <th>Materia</th>
+      <th>Fecha</th>
+      <th>Presente</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for a in asistencias %}
+    <tr>
+      <td>{{ a.id }}</td>
+      <td>{{ a.estudiante }}</td>
+      <td>{{ a.materia }}</td>
+      <td>{{ a.fecha }}</td>
+      <td>{{ 'Sí' if a.presente else 'No' }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

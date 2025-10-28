@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Materias Registradas</h2>
+<a href="{{ url_for('nueva_materia') }}" class="btn btn-primary mb-3">Nueva Materia</a>
+
+<table class="table table-striped">
+  <thead class="table-dark">
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Docente</th>
+      <th>Grupo</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for m in materias %}
+    <tr>
+      <td>{{ m.id }}</td>
+      <td>{{ m.nombre }}</td>
+      <td>{{ m.docente }}</td>
+      <td>{{ m.grupo }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
